@@ -1,8 +1,17 @@
-Welcome to the fe8u-cskillsys-kernel wiki!
+It is origined from [StanHash/FE-CHAX](https://github.com/StanHash/FE-CHAX) with the main purpose to write EngineHacks in C rather than ASM. The early work mainly focus on how to achieve elf2ea (or say, [lyn utilly](https://feuniverse.us/t/ea-asm-tool-lyn-elf2ea-if-you-will/2986)). With the progress on [Decomp](https://github.com/FireEmblemUniverse/fireemblem8u) and other tools such as [ea-dep, a dependence generator](https://github.com/StanHash/ea-dep), now we may go further with the following goals:
 
-1. [CHAX](https://github.com/MokhaLeee/fe8u-cskillsys-kernel/wiki/1.-CHAX)
-2. [Wizardry development](https://github.com/MokhaLeee/fe8u-cskillsys-kernel/wiki/2.-Wizardry-development)
-3. [Memory](https://github.com/MokhaLeee/fe8u-cskillsys-kernel/wiki/3.-Memory)
-4. [SkillSys](https://github.com/MokhaLeee/fe8u-cskillsys-kernel/wiki/4.-SkillSys)
-5. [Debuff](https://github.com/MokhaLeee/fe8u-cskillsys-kernel/wiki/Debuff)
-6. [Supports](https://github.com/MokhaLeee/fe8u-cskillsys-kernel/wiki/Supports)
+## Main features for player
+1. Up to **7** skills equipable for ally units, player can select skills on prepscreen.
+2. FE-Engage style combo-attack, enable allies participate on attacking.
+3. FE-ThreeHouses style combat-art, achieve higher damage by increasing weapon cost.
+4. Some other cool AOE effects and UI interfaces.
+
+## Main features for wizardries
+1. All components are all generated at once via a `make` command.
+2. Use the same *.h* headers and symbol list to decomp.
+3. More C-Hacks and less ASM-Hacks.
+4. Useful debug kit.
+5. A faster `SkillTester()` design via [SkillList](../Wizardry/Core/SkillSys/kernel/SkillList.c).
+6. Better [free-space](../include/Configs/config-memmap.h) and [free-ram-space](../Configs//usr-defined.s) control.
+7. A [fixed pointer list](../Reloc/Reloc.event) to get data location, which will facilitate collaborative development with FEB.
+8. Better battle-system design and battle-hit is expanded to 20.
